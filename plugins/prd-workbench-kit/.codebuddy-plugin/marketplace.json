@@ -1,0 +1,15 @@
+{
+  "name": "prd-workbench-marketplace",
+  "owner": {
+    "name": "ATrainygit"
+  },
+  "description": "《需求报告工作台 v1.6.0》配套插件清单",
+  "plugins": [
+    {
+      "name": "prd-workbench-kit",
+      "source": "./",
+      "version": "2.1.0",
+      "description": "直连《需求报告工作台 v1.6.0》的 MCP + 四专家并行盲审 + Hooks 插件"
+    }
+  ]
+}

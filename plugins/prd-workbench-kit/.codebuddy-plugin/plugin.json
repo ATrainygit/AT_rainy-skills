@@ -1,0 +1,18 @@
+{
+  "name": "prd-workbench-kit",
+  "version": "2.1.0",
+  "description": "《需求报告工作台 v1.6.0》配套插件：提供本机 REST API MCP 桥接、3 阶段操作说明书 Skill、4 位并行盲审子代理与生命周期门禁 Hooks。",
+  "author": {
+    "name": "ATrainygit"
+  },
+  "license": "MIT",
+  "hooks": "./hooks/hooks.json",
+  "skills": "./skills",
+  "mcpServers": "./.mcp.json",
+  "agents": [
+    "./agents/prd-logic-auditor.md",
+    "./agents/prd-edge-auditor.md",
+    "./agents/prd-feasibility-auditor.md",
+    "./agents/prd-acceptance-auditor.md"
+  ]
+}
