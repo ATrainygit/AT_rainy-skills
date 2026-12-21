@@ -1,0 +1,42 @@
+{
+  "description": "PRD Workbench Kit v2.1 lifecycle hooks（直连《需求报告工作台 v1.6.0》）",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/hooks/session-start.mjs\"",
+            "description": "仅在目录存在 .prd-workbench/link.json 时注入 1 行工作台实时状态；未绑定目录零注入",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "mcp__.*workbench_(create_project|link_workspace|mutate_project|issue_audit_packet|stage_audit_import|export_package)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/hooks/post-tool-trace.mjs\"",
+            "description": "仅在产生状态变更的工作台 MCP 写操作后同步 .prd-workbench/status.json 并记录 trace.jsonl",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CODEBUDDY_PLUGIN_ROOT}/hooks/stop-gate.mjs\"",
+            "description": "收工门禁：仅针对已人工确认事实的绑定项目，若工作台原生十项未全过或仍有未闭环 P0/P1 缺陷，按标准 decision:block 拦停并回传缺口",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
